@@ -1,0 +1,11 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: agora-social
+
+  mongodb:
+    uri: mongodb://admin:admin@mongo-db:27017/agora-social?authSource=admin
+    representation:
+      uuid: standard
