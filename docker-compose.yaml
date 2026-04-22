@@ -1,0 +1,105 @@
+services:
+
+  agora-bank-db:
+    image: mysql:8.4.9-oracle
+    container_name: agora-bank-db
+    environment:
+      MYSQL_ROOT_PASSWORD: admin
+      MYSQL_DATABASE: agora-bank
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      retries: 5
+      start_period: 30s
+      interval: 10s
+      timeout: 5s
+    ports:
+      - "3306:3306"
+    volumes:
+      - "mysql_data:/var/lib/mysql"
+
+  agora-market-db:
+    image: postgres:16-alpine
+    container_name: agora-market-db
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: agora-market
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d agora-market"]
+      retries: 5
+      start_period: 30s
+      interval: 10s
+      timeout: 5s
+    ports:
+      - "5432:5432"
+    volumes:
+      - "postgres_data:/var/lib/postgresql/data"
+
+  agora-social-db:
+    image: mongo:8.2.6
+    container_name: agora-social-db
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: admin
+      MONGO_INITDB_DATABASE: agora-social
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping').ok", "--quiet"]
+      retries: 5
+      start_period: 30s
+      interval: 10s
+      timeout: 5s
+    ports:
+      - "27017:27017"
+    volumes:
+      - "mongo_data:/data/db"
+
+  agora-bank:
+    build:
+      context: .
+      dockerfile: ./agora-bank/Dockerfile
+    image: agora-bank-api
+    container_name: agora-bank-api
+    depends_on:
+      agora-bank-db:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://agora-bank-db:3306/agora-bank
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: admin
+
+  agora-market:
+    build:
+      context: .
+      dockerfile: ./agora-market/Dockerfile
+    image: agora-market-api
+    container_name: agora-market-api
+    depends_on:
+      agora-market-db:
+        condition: service_healthy
+    ports:
+      - "8090:8090"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://agora-market-db:5432/agora-market
+      SPRING_DATASOURCE_USERNAME: admin
+      SPRING_DATASOURCE_PASSWORD: admin
+
+  agora-social:
+    build:
+      context: .
+      dockerfile: ./agora-social/Dockerfile
+    image: agora-social-api
+    container_name: agora-social-api
+    depends_on:
+      agora-social-db:
+        condition: service_healthy
+    ports:
+      - "9000:9000"
+    environment:
+      SPRING_DATA_MONGODB_URI:  mongodb://admin:admin@agora-social-db:27017/agora-social?authSource=admin
+
+volumes:
+  mysql_data:
+  postgres_data:
+  mongo_data:

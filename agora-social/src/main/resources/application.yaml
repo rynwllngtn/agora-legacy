@@ -1,0 +1,15 @@
+server:
+  port: 9000
+
+spring:
+  application:
+    name: agora-social-api
+
+  mongodb:
+    uri: mongodb://admin:admin@agora-social-db:27017/agora-social?authSource=admin
+    representation:
+      uuid: standard
+
+mongock:
+  migration-scan-package:
+    - dev.rynwllngtn.agorasocial.infrastructure.database.migrations

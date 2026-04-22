@@ -3,9 +3,9 @@ spring:
     name: agora-system-core
 
   datasource:
-    url: [YOUR-DATABASE-URL]
-    username: [YOUR-USERNAME]
-    password: [YOUR-PASSWORD]
+    url: jdbc:mysql://agora-bank-db:3306/agora-bank
+    username: root
+    password: admin
     driver-class-name: com.mysql.cj.jdbc.Driver
 
   jpa:

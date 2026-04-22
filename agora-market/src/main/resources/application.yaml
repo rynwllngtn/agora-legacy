@@ -1,11 +1,14 @@
+server:
+  port: 8090
+
 spring:
   application:
     name: agora-market
 
   datasource:
-    url: [ YOUR-DATABASE-URL ]
-    username: [ YOUR-USERNAME ]
-    password: [ YOUR-PASSWORD ]
+    url: jdbc:postgresql://agora-market-db:5432/agora-market
+    username: admin
+    password: admin
     driver-class-name: org.postgresql.Driver
 
   jpa:

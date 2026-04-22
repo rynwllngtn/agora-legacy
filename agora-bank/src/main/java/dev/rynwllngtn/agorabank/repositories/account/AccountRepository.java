@@ -12,7 +12,7 @@ import java.util.UUID;
 public interface AccountRepository extends JpaRepository<Account, UUID> {
 
     @Query(value = """
-                   SELECT NEW dev.rynwllngtn.agorasystem.dtos.account.AccountResponseDTO(a.balance, a.transferLimit, a.transferLimitCap, a.accountType)
+                   SELECT NEW dev.rynwllngtn.agorabank.dtos.account.AccountResponseDTO(a.id, a.balance, a.transferLimit, a.transferLimitCap, a.accountType)
                    FROM Account AS a
                    WHERE a.id = :id
                    """)
