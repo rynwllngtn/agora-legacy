@@ -1,0 +1,20 @@
+package dev.rynwllngtn.agorabank.domain.account;
+
+import dev.rynwllngtn.agorabank.domain.account.dto.AccountResponseDTO;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+
+import java.util.Optional;
+import java.util.UUID;
+
+public interface AccountRepository extends JpaRepository<Account, UUID> {
+
+    @Query(value = """
+                   SELECT NEW dev.rynwllngtn.agorabank.dtos.account.AccountResponseDTO(a.id, a.balance, a.transferLimit, a.transferLimitCap, a.accountType)
+                   FROM Account AS a
+                   WHERE a.id = :id
+                   """)
+    Optional<AccountResponseDTO> getResponseById(@Param("id") UUID id);
+
+}

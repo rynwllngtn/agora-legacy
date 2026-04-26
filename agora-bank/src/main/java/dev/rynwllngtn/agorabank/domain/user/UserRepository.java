@@ -1,0 +1,20 @@
+package dev.rynwllngtn.agorabank.domain.user;
+
+import dev.rynwllngtn.agorabank.domain.user.dto.UserResponseDTO;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+
+import java.util.Optional;
+import java.util.UUID;
+
+public interface UserRepository extends JpaRepository<User, UUID> {
+
+    @Query(value = """
+                   SELECT NEW dev.rynwllngtn.agorabank.dtos.user.UserResponseDTO(u.id, u.userName, u.birthDate, u.status)
+                   FROM User AS u
+                   WHERE u.id = :id
+                   """)
+    Optional<UserResponseDTO> getResponseById(@Param("id") UUID id);
+
+}
