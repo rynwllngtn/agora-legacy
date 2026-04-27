@@ -1,9 +1,7 @@
 package dev.rynwllngtn.agoramarket.infrastructure.exceptions.validation;
 
-import dev.rynwllngtn.agoramarket.infrastructure.exceptions.ValidationError;
-import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
+import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -16,23 +14,19 @@ import java.util.Map;
 public class ValidationExceptionHandler {
 
     @ExceptionHandler(value = MethodArgumentNotValidException.class)
-    public ResponseEntity<ValidationError> methodArgumentNotValid(MethodArgumentNotValidException e,
-                                                                  HttpServletRequest request) {
-        HttpStatus status = HttpStatus.BAD_REQUEST;
+    public ProblemDetail methodArgumentNotValid(MethodArgumentNotValidException e) {
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST,
+                                                                       "Erro em validação dos dados de " + e.getFieldErrorCount() + " campos!");
         Map<String, String> erros = new HashMap<>();
-
         e.getBindingResult().getFieldErrors()
-                .forEach(erro -> {
-                    String field = erro.getField();
-                    String message = erro.getDefaultMessage();
-                    erros.put(field, message);});
+                            .forEach(erro -> {
+                                String field = erro.getField();
+                                String message = erro.getDefaultMessage();
+                                erros.put(field, message);});
 
-        ValidationError exception = new ValidationError(Instant.now(),
-                status.value(),
-                erros,
-                request.getRequestURI());
-
-        return ResponseEntity.status(status).body(exception);
+        problemDetail.setProperty("timestamp", Instant.now());
+        problemDetail.setProperty("fields", erros);
+        return problemDetail;
     }
 
 }

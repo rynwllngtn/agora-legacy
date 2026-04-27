@@ -1,11 +1,9 @@
 package dev.rynwllngtn.agorabank.infrastructure.exceptions.business;
 
-import dev.rynwllngtn.agorabank.infrastructure.exceptions.StandardError;
 import dev.rynwllngtn.agorabank.infrastructure.exceptions.business.BusinessException.InsufficientFundsException;
 import dev.rynwllngtn.agorabank.infrastructure.exceptions.business.BusinessException.InvalidAmountException;
-import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
+import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
@@ -15,31 +13,19 @@ import java.time.Instant;
 public class BusinessExceptionHandler {
 
     @ExceptionHandler(value = InvalidAmountException.class)
-    public ResponseEntity<StandardError> invalidAmount(InvalidAmountException e,
-                                                       HttpServletRequest request) {
-        HttpStatus status = HttpStatus.BAD_REQUEST;
-        String error = "Valor fornecido é invalido para essa operação!";
-        StandardError exception = new StandardError(Instant.now(),
-                                                    status.value(),
-                                                    error,
-                                                    e.getMessage(),
-                                                    request.getRequestURI());
-
-        return ResponseEntity.status(status).body(exception);
+    public ProblemDetail invalidAmount(InvalidAmountException e) {
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST,
+                                                                       "Valor fornecido é invalido para essa operação!");
+        problemDetail.setProperty("timestamp", Instant.now());
+        return problemDetail;
     }
 
     @ExceptionHandler(value = InsufficientFundsException.class)
-    public ResponseEntity<StandardError> insufficientFunds(InsufficientFundsException e,
-                                                           HttpServletRequest request) {
-        HttpStatus status = HttpStatus.BAD_REQUEST;
-        String error = "Valor fornecido é insuficiente para essa operação!";
-        StandardError exception = new StandardError(Instant.now(),
-                                                    status.value(),
-                                                    error,
-                                                    e.getMessage(),
-                                                    request.getRequestURI());
-
-        return ResponseEntity.status(status).body(exception);
+    public ProblemDetail insufficientFunds(InsufficientFundsException e) {
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST,
+                                                                       "Valor fornecido é invalido para essa operação!");
+        problemDetail.setProperty("timestamp", Instant.now());
+        return problemDetail;
     }
 
 }

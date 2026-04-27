@@ -15,7 +15,6 @@ public class DatabaseExceptionHandler {
     public ProblemDetail objectNotFound(ObjectNotFoundException e) {
         ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND,
                                                                        e.getMessage());
-
         problemDetail.setProperty("timestamp", Instant.now());
         return problemDetail;
     }

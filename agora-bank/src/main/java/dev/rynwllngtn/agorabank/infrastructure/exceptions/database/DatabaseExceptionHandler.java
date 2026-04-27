@@ -1,11 +1,9 @@
 package dev.rynwllngtn.agorabank.infrastructure.exceptions.database;
 
-import dev.rynwllngtn.agorabank.infrastructure.exceptions.StandardError;
 import dev.rynwllngtn.agorabank.infrastructure.exceptions.database.DatabaseException.ResourceNotFoundException;
 import dev.rynwllngtn.agorabank.infrastructure.exceptions.database.DatabaseException.UserConstraintException;
-import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
+import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
@@ -15,31 +13,19 @@ import java.time.Instant;
 public class DatabaseExceptionHandler {
 
     @ExceptionHandler(value = ResourceNotFoundException.class)
-    public ResponseEntity<StandardError> resourceNotFound(ResourceNotFoundException e,
-                                                          HttpServletRequest request) {
-        HttpStatus status = HttpStatus.NOT_FOUND;
-        String error = String.format("%s não encontrado!", e.getClassName());
-        StandardError exception = new StandardError(Instant.now(),
-                                                    status.value(),
-                                                    error,
-                                                    e.getMessage(),
-                                                    request.getRequestURI());
-
-        return ResponseEntity.status(status).body(exception);
+    public ProblemDetail resourceNotFound(ResourceNotFoundException e) {
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND,
+                                                                       e.getMessage());
+        problemDetail.setProperty("timestamp", Instant.now());
+        return problemDetail;
     }
 
     @ExceptionHandler(value = UserConstraintException.class)
-    public ResponseEntity<StandardError> userConstraint(UserConstraintException e,
-                                                        HttpServletRequest request) {
-        HttpStatus status = HttpStatus.BAD_REQUEST;
-        String error = "User have an open account associated!";
-        StandardError exception = new StandardError(Instant.now(),
-                                                    status.value(),
-                                                    error,
-                                                    e.getMessage(),
-                                                    request.getRequestURI());
-
-        return ResponseEntity.status(status).body(exception);
+    public ProblemDetail userConstraint(UserConstraintException e) {
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST,
+                                                                       "User have an open account associated!");
+        problemDetail.setProperty("timestamp", Instant.now());
+        return problemDetail;
     }
 
 }

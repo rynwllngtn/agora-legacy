@@ -1,10 +1,8 @@
 package dev.rynwllngtn.agoramarket.infrastructure.exceptions.database;
 
-import dev.rynwllngtn.agoramarket.infrastructure.exceptions.StandardError;
 import dev.rynwllngtn.agoramarket.infrastructure.exceptions.database.DatabaseException.ResourceNotFoundException;
-import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
+import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
@@ -14,17 +12,11 @@ import java.time.Instant;
 public class DatabaseExceptionHandler {
 
     @ExceptionHandler(value = ResourceNotFoundException.class)
-    public ResponseEntity<StandardError> resourceNotFound(ResourceNotFoundException e,
-                                                          HttpServletRequest request) {
-        HttpStatus status = HttpStatus.NOT_FOUND;
-        String error = String.format("%s não encontrado!", e.getClassName());
-        StandardError exception = new StandardError(Instant.now(),
-                                                    status.value(),
-                                                    error,
-                                                    e.getMessage(),
-                                                    request.getRequestURI());
-
-        return ResponseEntity.status(status).body(exception);
+    public ProblemDetail resourceNotFound(ResourceNotFoundException e) {
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND,
+                                                                       e.getMessage());
+        problemDetail.setProperty("timestamp", Instant.now());
+        return problemDetail;
     }
 
 }
