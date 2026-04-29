@@ -1,4 +1,4 @@
-package dev.rynwllngtn.agorabank.domain.account;
+package dev.rynwllngtn.agorabank.domain.account.enums;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

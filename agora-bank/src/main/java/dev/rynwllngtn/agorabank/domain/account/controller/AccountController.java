@@ -7,7 +7,7 @@ import dev.rynwllngtn.agorabank.domain.account.dto.WithdrawalRequestDTO;
 import dev.rynwllngtn.agorabank.domain.account.service.AccountService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
@@ -15,19 +15,18 @@ import java.util.UUID;
 
 @RequiredArgsConstructor
 @RestController
-@RequestMapping(value = "/accounts")
-public class AccountController {
+public class AccountController implements AccountControllerAPI {
 
     private final AccountService accountService;
 
-    @GetMapping(value = "/{id}")
-    public ResponseEntity<AccountResponseDTO> findById(@PathVariable UUID id) {
+    @Override
+    public ResponseEntity<AccountResponseDTO> findById(UUID id) {
         AccountResponseDTO responseDTO = accountService.getResponseById(id);
         return ResponseEntity.ok().body(responseDTO);
     }
 
-    @PostMapping
-    public ResponseEntity<AccountResponseDTO> insert(@RequestBody AccountCreateRequestDTO accountCreateRequestDTO) {
+    @Override
+    public ResponseEntity<AccountResponseDTO> insert(AccountCreateRequestDTO accountCreateRequestDTO) {
         AccountResponseDTO responseDTO = accountService.insert(accountCreateRequestDTO);
         URI uri = ServletUriComponentsBuilder.
                   fromCurrentRequest().
@@ -38,14 +37,14 @@ public class AccountController {
         return ResponseEntity.created(uri).body(responseDTO);
     }
 
-    @PostMapping(value = "/{id}/deposit")
-    public ResponseEntity<AccountResponseDTO> deposit(@PathVariable UUID id, @RequestBody DepositRequestDTO depositRequestDTO) {
+    @Override
+    public ResponseEntity<AccountResponseDTO> deposit(UUID id, DepositRequestDTO depositRequestDTO) {
         AccountResponseDTO responseDTO = accountService.deposit(id,depositRequestDTO);
         return ResponseEntity.ok().body(responseDTO);
     }
 
-    @PostMapping(value = "/{id}/withdrawal")
-    public ResponseEntity<AccountResponseDTO> withdrawal(@PathVariable UUID id, @RequestBody WithdrawalRequestDTO withdrawalRequestDTO) {
+    @Override
+    public ResponseEntity<AccountResponseDTO> withdrawal(UUID id, WithdrawalRequestDTO withdrawalRequestDTO) {
         AccountResponseDTO responseDTO = accountService.withdrawal(id,withdrawalRequestDTO);
         return ResponseEntity.ok().body(responseDTO);
     }

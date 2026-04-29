@@ -3,12 +3,9 @@ package dev.rynwllngtn.agoramarket.domain.product.controller;
 import dev.rynwllngtn.agoramarket.domain.product.dto.ProductCreateRequestDTO;
 import dev.rynwllngtn.agoramarket.domain.product.dto.ProductResponseDTO;
 import dev.rynwllngtn.agoramarket.domain.product.service.ProductService;
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
-import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
@@ -16,28 +13,18 @@ import java.util.UUID;
 
 @RequiredArgsConstructor
 @RestController
-@RequestMapping(value = "/products")
-@Tag(
-        name = "Endpoints CRUD REST API para Product"
-)
-public class ProductController {
+public class ProductController implements ProductControllerAPI {
 
     private final ProductService productService;
 
-    @Operation(
-            summary = "Rota para leitura de Comment pelo ID"
-    )
-    @GetMapping(value = "/{id}")
-    public ResponseEntity<ProductResponseDTO> findById(@PathVariable UUID id) {
+    @Override
+    public ResponseEntity<ProductResponseDTO> findById(UUID id) {
         ProductResponseDTO responseDTO = productService.getResponseById(id);
         return ResponseEntity.ok().body(responseDTO);
     }
 
-    @Operation(
-            summary = "Rota para criação de novo Product"
-    )
-    @PostMapping
-    public ResponseEntity<ProductResponseDTO> insert(@Valid @RequestBody ProductCreateRequestDTO createRequestDTO) {
+    @Override
+    public ResponseEntity<ProductResponseDTO> insert(ProductCreateRequestDTO createRequestDTO) {
         ProductResponseDTO responseDTO = productService.insert(createRequestDTO);
         URI uri = ServletUriComponentsBuilder.
                   fromCurrentRequest().

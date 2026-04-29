@@ -1,6 +1,7 @@
 package dev.rynwllngtn.agoramarket.domain.seller;
 
 import dev.rynwllngtn.agoramarket.domain.AuditableEntity;
+import dev.rynwllngtn.agoramarket.domain.seller.enums.SellerStatus;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;

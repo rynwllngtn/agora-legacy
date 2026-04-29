@@ -1,5 +1,6 @@
 package dev.rynwllngtn.agorabank.domain.user;
 
+import dev.rynwllngtn.agorabank.domain.user.enums.UserStatus;
 import jakarta.persistence.*;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;

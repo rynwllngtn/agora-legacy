@@ -2,7 +2,7 @@ package dev.rynwllngtn.agorabank.domain.account.accounts;
 
 import dev.rynwllngtn.agorabank.domain.account.Account;
 import dev.rynwllngtn.agorabank.domain.user.User;
-import dev.rynwllngtn.agorabank.domain.account.AccountType;
+import dev.rynwllngtn.agorabank.domain.account.enums.AccountType;
 import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
 import lombok.NoArgsConstructor;

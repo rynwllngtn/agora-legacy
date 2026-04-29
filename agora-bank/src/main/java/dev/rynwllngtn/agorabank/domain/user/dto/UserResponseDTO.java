@@ -1,6 +1,6 @@
 package dev.rynwllngtn.agorabank.domain.user.dto;
 
-import dev.rynwllngtn.agorabank.domain.user.UserStatus;
+import dev.rynwllngtn.agorabank.domain.user.enums.UserStatus;
 
 import java.time.LocalDate;
 import java.util.UUID;

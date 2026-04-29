@@ -1,6 +1,6 @@
 package dev.rynwllngtn.agoramarket.domain.seller.dto;
 
-import dev.rynwllngtn.agoramarket.domain.seller.SellerStatus;
+import dev.rynwllngtn.agoramarket.domain.seller.enums.SellerStatus;
 
 import java.util.UUID;
 

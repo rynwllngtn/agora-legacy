@@ -1,5 +1,6 @@
 package dev.rynwllngtn.agorabank.domain.account;
 
+import dev.rynwllngtn.agorabank.domain.account.enums.AccountType;
 import dev.rynwllngtn.agorabank.domain.user.User;
 import dev.rynwllngtn.agorabank.infrastructure.exceptions.business.BusinessException.InsufficientFundsException;
 import dev.rynwllngtn.agorabank.infrastructure.exceptions.business.BusinessException.InvalidAmountException;

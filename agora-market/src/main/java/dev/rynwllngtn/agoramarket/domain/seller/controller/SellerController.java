@@ -3,12 +3,9 @@ package dev.rynwllngtn.agoramarket.domain.seller.controller;
 import dev.rynwllngtn.agoramarket.domain.seller.dto.SellerCreateRequestDTO;
 import dev.rynwllngtn.agoramarket.domain.seller.dto.SellerResponseDTO;
 import dev.rynwllngtn.agoramarket.domain.seller.service.SellerService;
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
-import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
@@ -16,28 +13,18 @@ import java.util.UUID;
 
 @RequiredArgsConstructor
 @RestController
-@RequestMapping(value = "/sellers")
-@Tag(
-        name = "Endpoints CRUD REST API para Seller"
-)
-public class SellerController {
+public class SellerController implements SellerControllerAPI {
 
     private final SellerService sellerService;
 
-    @Operation(
-            summary = "Rota para leitura de Seller pelo ID"
-    )
-    @GetMapping(value = "/{id}")
-    public ResponseEntity<SellerResponseDTO> findById(@PathVariable UUID id) {
+    @Override
+    public ResponseEntity<SellerResponseDTO> findById(UUID id) {
         SellerResponseDTO responseDTO = sellerService.getResponseById(id);
         return ResponseEntity.ok().body(responseDTO);
     }
 
-    @Operation(
-            summary = "Rota para criação de novo Seller"
-    )
-    @PostMapping
-    public ResponseEntity<SellerResponseDTO> insert(@RequestBody @Valid SellerCreateRequestDTO createRequestDTO) {
+    @Override
+    public ResponseEntity<SellerResponseDTO> insert(SellerCreateRequestDTO createRequestDTO) {
         SellerResponseDTO responseDTO = sellerService.insert(createRequestDTO);
         URI uri = ServletUriComponentsBuilder.
                   fromCurrentRequest().
@@ -48,20 +35,14 @@ public class SellerController {
         return ResponseEntity.created(uri).body(responseDTO);
     }
 
-    @Operation(
-            summary = "Rota para desativar um Seller pelo seu ID"
-    )
-    @PatchMapping(value = "/{id}/deactivate")
-    public ResponseEntity<SellerResponseDTO> deactivate(@PathVariable UUID id) {
+    @Override
+    public ResponseEntity<SellerResponseDTO> deactivate(UUID id) {
         SellerResponseDTO responseDTO = sellerService.deactivate(id);
         return ResponseEntity.ok().body(responseDTO);
     }
 
-    @Operation(
-            summary = "Rota para reativar um Seller pelo seu ID"
-    )
-    @PatchMapping(value = "/{id}/reactivate")
-    public ResponseEntity<SellerResponseDTO> reactivate(@PathVariable UUID id) {
+    @Override
+    public ResponseEntity<SellerResponseDTO> reactivate(UUID id) {
         SellerResponseDTO responseDTO = sellerService.reactivate(id);
         return ResponseEntity.ok().body(responseDTO);
     }

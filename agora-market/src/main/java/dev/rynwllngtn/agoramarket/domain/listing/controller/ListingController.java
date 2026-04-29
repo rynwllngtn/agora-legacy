@@ -3,12 +3,9 @@ package dev.rynwllngtn.agoramarket.domain.listing.controller;
 import dev.rynwllngtn.agoramarket.domain.listing.dto.ListingCreateRequestDTO;
 import dev.rynwllngtn.agoramarket.domain.listing.dto.ListingResponseDTO;
 import dev.rynwllngtn.agoramarket.domain.listing.service.ListingService;
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
-import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import java.net.URI;
@@ -16,28 +13,18 @@ import java.util.UUID;
 
 @RequiredArgsConstructor
 @RestController
-@RequestMapping(value = "/listings")
-@Tag(
-        name = "Endpoints CRUD REST API para Listing"
-)
-public class ListingController {
+public class ListingController implements ListingControllerAPI {
 
     private final ListingService listingService;
 
-    @Operation(
-            summary = "Rota para leitura de Listing pelo ID"
-    )
-    @GetMapping(value = "/{id}")
-    public ResponseEntity<ListingResponseDTO> findById(@PathVariable UUID id) {
+    @Override
+    public ResponseEntity<ListingResponseDTO> findById(UUID id) {
         ListingResponseDTO responseDTO = listingService.getResponseById(id);
         return ResponseEntity.ok().body(responseDTO);
     }
 
-    @Operation(
-            summary = "Rota para criação de novo Listing"
-    )
-    @PostMapping
-    public ResponseEntity<ListingResponseDTO> insert(@Valid @RequestBody ListingCreateRequestDTO createRequestDTO) {
+    @Override
+    public ResponseEntity<ListingResponseDTO> insert(ListingCreateRequestDTO createRequestDTO) {
         ListingResponseDTO responseDTO = listingService.insert(createRequestDTO);
         URI uri = ServletUriComponentsBuilder.
                   fromCurrentRequest().
@@ -48,20 +35,14 @@ public class ListingController {
         return ResponseEntity.created(uri).body(responseDTO);
     }
 
-    @Operation(
-            summary = "Rota para abrir um Listing pelo seu ID"
-    )
-    @PatchMapping(value = "/{id}/open")
-    public ResponseEntity<ListingResponseDTO> open(@PathVariable UUID id) {
+    @Override
+    public ResponseEntity<ListingResponseDTO> open(UUID id) {
         ListingResponseDTO responseDTO = listingService.open(id);
         return ResponseEntity.ok().body(responseDTO);
     }
 
-    @Operation(
-            summary = "Rota para fechar um Listing pelo seu ID"
-    )
-    @PatchMapping(value = "/{id}/close")
-    public ResponseEntity<ListingResponseDTO> close(@PathVariable UUID id) {
+    @Override
+    public ResponseEntity<ListingResponseDTO> close(UUID id) {
         ListingResponseDTO responseDTO = listingService.close(id);
         return ResponseEntity.ok().body(responseDTO);
     }
